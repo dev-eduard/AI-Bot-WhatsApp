@@ -45,12 +45,6 @@ function registerMessageHandler(client, config, getAIResponse) {
         );
       }
 
-      try {
-        const chat = await message.getChat();
-        await chat.sendStateTyping();
-      } catch (chatError) {
-      }
-
       const aiResponse = await getAIResponse(
         message.body,
         contactName,
